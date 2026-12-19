@@ -1,4 +1,3 @@
-```python
 class No:
     def __init__(self, dado):
         self.dado = dado
@@ -144,4 +143,3 @@ class ListaLigada:
         return (texto + "   (inicio = " + str(self.inicio.dado)
                 + ", fim = " + str(self.fim.dado)
                 + ", n = " + str(self.quantidade) + ")")
-```
