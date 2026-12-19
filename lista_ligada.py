@@ -1,3 +1,4 @@
+# Cada no guarda o dado e as referencias para os dois vizinhos
 class No:
     def __init__(self, dado):
         self.dado = dado
@@ -24,6 +25,7 @@ class ListaLigada:
             self.inicio = novo
             self.fim = novo
         else:
+            # O inicio muda por ultimo para nao perder o resto da lista
             novo.prox = self.inicio
             self.inicio.ant = novo
             self.inicio = novo
@@ -37,6 +39,7 @@ class ListaLigada:
             self.inicio = novo
             self.fim = novo
         else:
+            # O ponteiro fim evita percorrer a lista: O(1)
             novo.ant = self.fim
             self.fim.prox = novo
             self.fim = novo
@@ -51,6 +54,7 @@ class ListaLigada:
         self.inicio = removido.prox
 
         if self.inicio is None:
+            # Era o unico no, entao o fim tambem fica vazio
             self.fim = None
         else:
             self.inicio.ant = None
@@ -65,6 +69,7 @@ class ListaLigada:
             raise IndexError("Remocao em lista vazia")
 
         removido = self.fim
+        # O ant leva direto ao penultimo no: O(1)
         self.fim = removido.ant
 
         if self.fim is None:
@@ -88,6 +93,7 @@ class ListaLigada:
         elif no is self.fim:
             self.remover_fim_0146()
         else:
+            # No do meio: liga o anterior direto ao proximo
             no.ant.prox = no.prox
             no.prox.ant = no.ant
             no.ant = None
@@ -119,6 +125,7 @@ class ListaLigada:
         atual = self.inicio
 
         while atual is not None:
+            # Guarda o proximo antes de cortar as ligacoes
             proximo = atual.prox
             atual.ant = None
             atual.prox = None
