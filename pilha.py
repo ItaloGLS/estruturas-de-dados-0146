@@ -1,9 +1,9 @@
-"""Marco 2 - Pilha (LIFO) que reutiliza a ListaLigada por composicao."""
+# pilha feita usando a lista ligada
 from lista_ligada import ListaLigada
 
 
 class Pilha:
-    """O topo e o INICIO da lista: todas as operacoes sao O(1)."""
+    # o topo e o inicio da lista, o ultimo que entra e o primeiro que sai
 
     def __init__(self):
         self.lista = ListaLigada()
